@@ -11,3 +11,5 @@ Key Points:
 3. Rather than write extensive mockito/mockmvc tests, I used my time to provide more functionality in the form of a ControllerAdvice implementation and a Swagger Contract. Please be assured that in a real-world setting, testing would be written for the service layer, the rest controller layer, and the ControllerExceptionHandler class.
 4. Tools I used here: lombok, openapi maven generator, spring boot caching/validation/web. 
 5. I like to use the swagger document as a source for generating api models in the target folder. In my opinion it declutters the src folder and ties development to the contract declaratively.
+
+**Need to have maven+java installed to run the application.
