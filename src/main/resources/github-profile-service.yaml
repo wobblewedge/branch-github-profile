@@ -1,0 +1,87 @@
+openapi: 3.0.9
+info:
+  title: Branch Github Profile API
+  description: This API provides a compiled view of github user data based on multiple http calls to the github api.
+  version: 0.0.1
+
+servers:
+  - url: http://localhost:8080/v1/{username}
+    description: Local server for testing.
+paths:
+  /github/{username}:
+    get:
+      summary: Returns a list of users.
+      description: Optional extended description in CommonMark or HTML.
+      parameters:
+        - name: username
+          in: path
+          description: Github username
+          required: true
+          schema:
+            type: string
+      responses:
+        200: # status code
+          description: Github user profile information.
+          content:
+            application/json:
+              schema: # Must-have
+                "$ref": '#/components/schemas/GithubProfileResponse'
+        204: # status code
+          description: No username provided
+          content:
+            application/json:
+              schema: # Must-have
+                "$ref": '#/components/schemas/ErrorResponse'
+        404:
+          description: Mapping not found
+          content:
+            application/json:
+              schema:
+                "$ref": '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+   ErrorResponse:
+     type: object
+     properties:
+       status:
+         type: string
+       message:
+          type: string
+   Repo:
+     type: object
+     properties:
+       name:
+         type: string
+       url:
+         type: string
+   GithubProfileResponse:
+     type: object
+     properties:
+       user_name:
+         type: string
+         x-extra-annotation: "@jakarta.validation.constraints.NotBlank"
+       display_name:
+         type: string
+         x-extra-annotation: "@jakarta.validation.constraints.NotBlank"
+       avatar:
+         type: string
+         x-extra-annotation: "@jakarta.validation.constraints.NotBlank"
+       geo_location:
+         type: string
+         x-extra-annotation: "@jakarta.validation.constraints.NotBlank"
+       email:
+         type: string
+       url:
+         type: string
+         x-extra-annotation: "@jakarta.validation.constraints.NotBlank"
+       created_at:
+         type: string
+         x-extra-annotation: "@jakarta.validation.constraints.NotBlank"
+       repos:
+         type: array
+         items:
+           $ref: '#/components/schemas/Repo'
+
+
+
+
